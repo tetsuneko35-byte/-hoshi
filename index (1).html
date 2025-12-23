@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ほしくず収集瓶 - 癒やしの星集めゲーム</title>
+
+    <style>
+
+        :root {
+
+            --bg-color: #fdfcf0;
+
+            --sky-dark: #0f172a;
+
+            --sky-light: #1e293b;
+
+            --accent-gold: #ffd700;
+
+            --text-main: #5a5a5a;
+
+            --room-pink: #fff0f3;
+
+        }
+
+        body {
+
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+
+            background-color: var(--bg-color);
+
+            color: var(--text-main);
+
+            margin: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+        }
+
+        /* サイトタイトル */
+
+        .site-header {
+
+            padding: 30px 20px 10px;
+
+            text-align: center;
+
+        }
+
+        .site-header h1 {
+
+            margin: 0;
+
+            font-size: 1.8rem;
+
+            color: #7d82b8;
+
+            letter-spacing: 2px;
+
+            text-shadow: 2px 2px 0px #fff;
+
+        }
+
+        .site-header p {
+
+            font-size: 0.8rem;
+
+            margin: 5px 0 0;
+
+            color: #999;
+
+        }
+
+        /* ゲーム画面 */
+
+        #game-container {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            background: linear-gradient(180deg, var(--sky-dark) 0%, var(--sky-light) 100%);
+
+            height: 350px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            margin: 10px 0;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+            cursor: pointer;
+
+        }
+
+        /* 星のスタイル */
+
+        .star {
+
+            position: absolute;
+
+            font-size: 28px;
+
+            user-select: none;
+
+            filter: drop-shadow(0 0 8px currentColor);
+
+            animation: fall linear forwards;
+
+            z-index: 10;
+
+        }
+
+        /* レア星のスタイル */
+
+        .rare-star {
+
+            position: absolute;
+
+            font-size: 40px;
+
+            user-select: none;
+
+            z-index: 20;
+
+            animation: fall linear forwards, rainbow 1s linear infinite;
+
+        }
+
+        @keyframes fall {
+
+            to { transform: translateY(400px) rotate(360deg); }
+
+        }
+
+        @keyframes rainbow {
+
+            0% { filter: drop-shadow(0 0 15px #ff0000) hue-rotate(0deg); }
+
+            100% { filter: drop-shadow(0 0 15px #ff0000) hue-rotate(360deg); }
+
+        }
+
+        /* UI */
+
+        #ui-layer {
+
+            width: 100%;
+
+            max-width: 500px;
+
+            padding: 10px 20px;
+
+            box-sizing: border-box;
+
+            text-align: center;
+
+        }
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .stat-box {
+
+            background: #fff;
+
+            padding: 12px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+
+            border: 2px solid #f0f0f0;
+
+        }
+
+        .count-val {
+
+            font-size: 1.5rem;
+
+            font-weight: bold;
+
+            color: #ffb300;
+
+        }
+
+        /* お部屋 */
+
+        #room-view {
+
+            width: 100%;
+
+            height: 180px;
+
+            background: var(--room-pink);
+
+            border: 8px solid #fff;
+
+            border-radius: 30px;
+
+            margin-bottom: 20px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            padding: 15px;
+
+            box-sizing: border-box;
+
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+
+            overflow-y: auto;
+
+        }
+
+        .decoration {
+
+            font-size: 35px;
+
+            margin: 3px;
+
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        }
+
+        @keyframes popIn {
+
+            0% { transform: scale(0); }
+
+            100% { transform: scale(1); }
+
+        }
+
+        button {
+
+            background: #a5d6a7;
+
+            color: white;
+
+            border: none;
+
+            padding: 15px 30px;
+
+            border-radius: 50px;
+
+            font-size: 1.1rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 0 #81c784;
+
+            transition: 0.1s;
+
+            width: 100%;
+
+        }
+
+        button:active { transform: translateY(4px); box-shadow: 0 1px 0 #81c784; }
+
+        button:disabled { background: #e0e0e0; box-shadow: 0 5px 0 #bdbdbd; cursor: not-allowed; }
+
+        .ad-area { margin: 30px 0; }
+
+        .footer { font-size: 0.75rem; color: #aaa; padding: 20px; max-width: 500px; line-height: 1.6; }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>ほしくず収集瓶</h1>
+
+        <p>〜 夜空のカケラを集める、小さなお部屋の物語 〜</p>
+
+    </header>
+
+    <div id="game-container"></div>
+
+    <div id="ui-layer">
+
+        <div class="stats-grid">
+
+            <div class="stat-box">ほしくず<br><span id="star-count" class="count-val">0</span> 個</div>
+
+            <div class="stat-box">お部屋レベル<br><span id="room-level" class="count-val">1</span></div>
+
+        </div>
+
+        
+
+        <div id="room-view">
+
+            <span id="decorations-display"></span>
+
+        </div>
+
+        <button id="upgrade-btn" onclick="upgradeRoom()">
+
+            お部屋をかざる (必要: 10個)
+
+        </button>
+
+        <p style="font-size: 11px; color: #bbb; margin-top: 15px;">
+
+            たまに流れる「虹色の星」はほしくずがたくさん！
+
+        </p>
+
+    </div>
+
+    <div class="ad-area">
+
+        <a href="https://px.a8.net/svt/ejp?a8mat=45FY5Z+44UE0I+25KS+6EU6P" rel="nofollow">
+
+        <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=251006903250&wid=001&eno=01&mid=s00000010054001077000&mc=1"></a>
+
+        <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=45FY5Z+44UE0I+25KS+6EU6P" alt="">
+
+    </div>
+
+    <div class="footer">
+
+        <hr style="border: 0; border-top: 1px solid #eee;">
+
+        <strong>プライバシーポリシー</strong><br>
+
+        本ゲームは、セーブデータ（所持ほしくず数、部屋レベル）の保持のために、お客様のブラウザのLocalStorage機能を使用します。データはデバイス内にのみ保存され、外部に送信されることはありません。また、当サイトでは第三者配信の広告を掲載しており、これに関連してCookieを使用する場合があります。
+
+        <p>&copy; 2024 ほしくず収集瓶 Project</p>
+
+    </div>
+
+    <script>
+
+        let stars = 0;
+
+        let level = 1;
+
+        
+
+        const decoList = [
+
+            "🧸", "🪴", "📚", "🕯️", "🧁", "🎀", "🖼️", "🪑", "🐈", "💤", 
+
+            "🍵", "📺", "📻", "🎨", "🌵", "🧺", "🎐", "🎁", "🍬", "🎠", 
+
+            "🏰", "🌈", "🦋", "🍄", "🍀", "🌸", "🌙", "🕰️", "🎹", "🧶"
+
+        ];
+
+        const starColors = ["#fff176", "#ff8a65", "#ba68c8", "#4fc3f7", "#aed581", "#ff80ab"];
+
+        function loadGame() {
+
+            const savedStars = localStorage.getItem('hoshikuzu_v2_stars');
+
+            const savedLevel = localStorage.getItem('hoshikuzu_v2_level');
+
+            if (savedStars) stars = parseInt(savedStars);
+
+            if (savedLevel) level = parseInt(savedLevel);
+
+            updateUI();
+
+        }
+
+        function saveGame() {
+
+            localStorage.setItem('hoshikuzu_v2_stars', stars);
+
+            localStorage.setItem('hoshikuzu_v2_level', level);
+
+        }
+
+        function updateUI() {
+
+            document.getElementById('star-count').innerText = stars.toLocaleString();
+
+            document.getElementById('room-level').innerText = level;
+
+            
+
+            const cost = level * 10;
+
+            const btn = document.getElementById('upgrade-btn');
+
+            btn.innerText = `お部屋をかざる (必要: ${cost}個)`;
+
+            btn.disabled = stars < cost;
+
+            let decos = `<span class="decoration">🏺</span>`;
+
+            for(let i=0; i < Math.min(level - 1, decoList.length); i++) {
+
+                decos += `<span class="decoration">${decoList[i]}</span>`;
+
+            }
+
+            document.getElementById('decorations-display').innerHTML = decos;
+
+        }
+
+        function createStar() {
+
+            const isRare = Math.random() < 0.1; // 10%の確率でレア星
+
+            const star = document.createElement('div');
+
+            
+
+            if (isRare) {
+
+                star.className = 'rare-star';
+
+                star.innerText = '🌟';
+
+            } else {
+
+                star.className = 'star';
+
+                star.innerText = '⭐';
+
+                star.style.color = starColors[Math.floor(Math.random() * starColors.length)];
+
+            }
+
+            
+
+            star.style.left = Math.random() * 90 + '%';
+
+            star.style.top = '-50px';
+
+            const duration = isRare ? 1.5 : (Math.random() * 2 + 2); // レア星は速い
+
+            star.style.animationDuration = duration + 's';
+
+            const collect = (e) => {
+
+                e.stopPropagation();
+
+                stars += isRare ? 5 : 1; // レアは5個分
+
+                star.remove();
+
+                updateUI();
+
+                saveGame();
+
+            };
+
+            star.onmousedown = collect;
+
+            star.ontouchstart = collect;
+
+            document.getElementById('game-container').appendChild(star);
+
+            setTimeout(() => { if (star.parentNode) star.remove(); }, duration * 1000);
+
+        }
+
+        setInterval(createStar, 1000);
+
+        loadGame();
+
+    </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
